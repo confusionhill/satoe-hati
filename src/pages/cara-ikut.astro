@@ -13,6 +13,15 @@ if (!campaign) {
 
 const { Content } = await render(campaign);
 const joinWaUrl = buildWaUrl(campaign.data.whatsappMessage);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://satoehati.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Cara Ikut', item: 'https://satoehati.com/cara-ikut/' },
+  ],
+};
 ---
 
 <BaseLayout
@@ -21,6 +30,7 @@ const joinWaUrl = buildWaUrl(campaign.data.whatsappMessage);
   showBack={true}
   backHref="/"
   backLabel="Beranda"
+  structuredData={breadcrumbSchema}
 >
   <div class="space-y-6">
     <section class="space-y-2.5">

@@ -6,6 +6,15 @@ import { SITE, buildWaUrl } from '../data/site';
 const chatMentorUrl = buildWaUrl(
   `Halo ${SITE.mentor.name}, saya baru kenalan lewat website Satoe Hati Community dan mau ngobrol santai soal pola makan sehat.`
 );
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://satoehati.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Tentang Pembimbing', item: 'https://satoehati.com/tentang/' },
+  ],
+};
 ---
 
 <BaseLayout
@@ -14,6 +23,7 @@ const chatMentorUrl = buildWaUrl(
   showBack={true}
   backHref="/"
   backLabel="Beranda"
+  structuredData={breadcrumbSchema}
 >
   <div class="space-y-6">
     <!-- Warm Portrait Hero -->

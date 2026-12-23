@@ -7,11 +7,52 @@ import { SITE, defaultConsultationUrl } from '../data/site';
 const waUrl = defaultConsultationUrl();
 const allCampaigns = await getCollection('campaigns');
 const activeCampaign = allCampaigns.find((entry) => entry.data.active) ?? null;
+
+// Verified facts only — omit placeholder phone/hours until replaced with real values
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://satoehati.com/#business',
+  name: 'Satoe Hati Healthy Nutrition Cafe',
+  alternateName: SITE.brandName,
+  description: SITE.tagline,
+  url: 'https://satoehati.com/',
+  hasMap: SITE.googleMapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Duri',
+    addressRegion: 'Riau',
+    addressCountry: 'ID',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 1.2711806,
+    longitude: 101.1878851,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Duri, Riau',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: SITE.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title={`${SITE.brandName} — ${SITE.city}`}
-  description={SITE.tagline}
+  title={`${SITE.brandName} Duri, Riau — Komunitas Sehat & Cek BB Ideal`}
+  description="Satoe Hati Community (Satoe Hati Healthy Nutrition Cafe) di Duri, Riau. Program tantangan sehat 15 hari menuju Lebaran, pendampingan pola makan praktis, dan kalkulator cek berat badan ideal gratis."
+  structuredData={[localBusinessSchema, faqSchema]}
 >
   <div class="space-y-6">
     <!-- Warm Profile Header -->

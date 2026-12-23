@@ -8,6 +8,9 @@ export interface Props {
   showBack?: boolean;
   backHref?: string;
   backLabel?: string;
+  ogImage?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 const {
@@ -16,9 +19,18 @@ const {
   showBack = false,
   backHref = '/',
   backLabel = 'Kembali',
+  ogImage = '/og-image.png',
+  structuredData,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = Astro.url?.href ?? 'https://satoehati.com/';
+const ogImageUrl = new URL(ogImage, 'https://satoehati.com').href;
+const jsonLdItems = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
 ---
 
 <!doctype html>
@@ -28,6 +40,9 @@ const canonicalUrl = Astro.url?.href ?? 'https://satoehati.com/';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="id-ID" href={canonicalUrl} />
     <meta name="theme-color" content="#FAF8F4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,9 +57,16 @@ const canonicalUrl = Astro.url?.href ?? 'https://satoehati.com/';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="id_ID" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {jsonLdItems.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
   </head>
   <body class="min-h-screen bg-cream text-ink antialiased">
     <div class="mx-auto w-full max-w-[500px] px-5 pt-6 pb-12 sm:pt-10">
