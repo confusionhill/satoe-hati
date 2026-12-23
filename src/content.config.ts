@@ -28,4 +28,17 @@ const campaigns = defineCollection({
   }),
 });
 
-export const collections = { campaigns };
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.string(),
+    readTime: z.string(),
+    publishDate: z.string(),
+    ctaText: z.string().optional(),
+    ctaHref: z.string().optional(),
+  }),
+});
+
+export const collections = { campaigns, guides };

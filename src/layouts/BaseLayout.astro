@@ -91,7 +91,11 @@ const jsonLdItems = structuredData
 
       <footer class="mt-10 border-t border-border-soft pt-6 text-center text-[12.5px] leading-relaxed text-muted">
         <p class="font-medium text-body">{SITE.brandName} · {SITE.city}</p>
-        <p class="mt-1 opacity-85">{SITE.compliance.distributorDisclosure}</p>
+        <p class="mt-1 opacity-85">
+          <a href="/panduan/" class="font-medium text-leaf hover:underline">Panduan</a>
+          <span class="mx-1.5 opacity-60">·</span>
+          <span>{SITE.compliance.distributorDisclosure}</span>
+        </p>
         <p class="mx-auto mt-2 max-w-[380px] text-[12px] opacity-80">
           {SITE.compliance.resultDisclaimer}
         </p>

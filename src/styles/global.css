@@ -66,3 +66,45 @@ details > summary::-webkit-details-marker {
 details[open] .faq-chevron {
   transform: rotate(180deg);
 }
+
+/* Readable Markdown prose styling for /panduan/* */
+.prose-guide p {
+  margin-top: 0.9rem;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-body);
+}
+.prose-guide p:first-child {
+  margin-top: 0;
+}
+.prose-guide h2 {
+  margin-top: 1.5rem;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+.prose-guide ul,
+.prose-guide ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-body);
+}
+.prose-guide ul {
+  list-style-type: disc;
+}
+.prose-guide ol {
+  list-style-type: decimal;
+}
+.prose-guide li {
+  margin-top: 0.35rem;
+}
+.prose-guide strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-guide em {
+  color: var(--color-muted);
+}

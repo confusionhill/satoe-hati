@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+const canonicalUrl = `https://satoehati.com/panduan/${guide.id}/`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.data.title,
+    description: guide.data.description,
+    datePublished: guide.data.publishDate,
+    inLanguage: 'id-ID',
+    mainEntityOfPage: canonicalUrl,
+    author: {
+      '@type': 'Organization',
+      name: SITE.brandName,
+    },
+    publisher: {
+      '@id': 'https://satoehati.com/#business',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://satoehati.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Panduan', item: 'https://satoehati.com/panduan/' },
+      { '@type': 'ListItem', position: 3, name: guide.data.title, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.data.title} — ${SITE.brandName}`}
+  description={guide.data.description}
+  showBack={true}
+  backHref="/panduan/"
+  backLabel="Panduan"
+  structuredData={structuredData}
+>
+  <article class="space-y-6">
+    <header class="space-y-2.5">
+      <div class="flex items-center gap-2 text-[12.5px] font-semibold text-leaf">
+        <span>{guide.data.category}</span>
+        <span class="opacity-50">·</span>
+        <span class="font-medium text-muted">{guide.data.readTime}</span>
+      </div>
+      <h1 class="text-[24px] font-bold leading-snug tracking-tight text-ink">
+        {guide.data.title}
+      </h1>
+    </header>
+
+    <div class="prose-guide rounded-3xl bg-surface p-5 shadow-[0_1px_2px_rgba(38,35,31,0.04)] sm:p-6">
+      <Content />
+    </div>
+
+    {guide.data.ctaText && guide.data.ctaHref && (
+      <a
+        href={guide.data.ctaHref}
+        class="flex min-h-[50px] w-full items-center justify-center rounded-2xl bg-leaf px-5 text-[14.5px] font-semibold text-white transition hover:bg-leaf-hover"
+      >
+        {guide.data.ctaText} →
+      </a>
+    )}
+  </article>
+</BaseLayout>
