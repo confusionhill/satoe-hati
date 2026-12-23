@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  showBack?: boolean;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title = `${SITE.brandName} — ${SITE.city}`,
+  description = SITE.tagline,
+  showBack = false,
+  backHref = '/',
+  backLabel = 'Kembali',
+} = Astro.props;
+
+const canonicalUrl = Astro.url?.href ?? 'https://satoehati.com/';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FAF8F4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body class="min-h-screen bg-cream text-ink antialiased">
+    <div class="mx-auto w-full max-w-[500px] px-5 pt-6 pb-12 sm:pt-10">
+      {showBack && (
+        <header class="mb-6 flex items-center justify-between gap-4">
+          <a
+            href={backHref}
+            class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-[13.5px] font-medium text-ink shadow-[0_1px_2px_rgba(38,35,31,0.05)] transition hover:bg-leaf-tint hover:text-leaf"
+          >
+            <span aria-hidden="true">←</span>
+            <span>{backLabel}</span>
+          </a>
+          <a href="/" class="text-[13px] font-semibold text-muted transition hover:text-ink">
+            {SITE.shortName}
+          </a>
+        </header>
+      )}
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="mt-10 border-t border-border-soft pt-6 text-center text-[12.5px] leading-relaxed text-muted">
+        <p class="font-medium text-body">{SITE.brandName} · {SITE.city}</p>
+        <p class="mt-1 opacity-85">{SITE.compliance.distributorDisclosure}</p>
+        <p class="mx-auto mt-2 max-w-[380px] text-[12px] opacity-80">
+          {SITE.compliance.resultDisclaimer}
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

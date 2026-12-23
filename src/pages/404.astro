@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Halaman tidak ditemukan — ${SITE.brandName}`}>
+  <div class="space-y-5 py-14 text-center">
+    <p class="text-[14px] font-semibold text-leaf">404</p>
+    <h1 class="text-[24px] font-bold tracking-tight text-ink">Halaman ini tidak ditemukan</h1>
+    <p class="mx-auto max-w-[320px] text-[14px] leading-relaxed text-muted">
+      Mungkin tautannya sudah pindah. Kamu bisa kembali ke beranda atau langsung coba kalkulator
+      gratis kami.
+    </p>
+    <div class="flex flex-col items-center justify-center gap-2.5 pt-2 sm:flex-row">
+      <a
+        href="/"
+        class="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-leaf px-6 text-[14.5px] font-semibold text-white transition hover:bg-leaf-hover sm:w-auto"
+      >
+        Ke Beranda
+      </a>
+      <a
+        href="/tools/cek-bb"
+        class="inline-flex min-h-[48px] w-full items-center justify-center rounded-2xl border border-border-soft bg-surface px-6 text-[14.5px] font-semibold text-ink transition hover:bg-leaf-tint sm:w-auto"
+      >
+        Cek BB Ideal
+      </a>
+    </div>
+  </div>
+</BaseLayout>

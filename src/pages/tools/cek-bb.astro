@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpotIllustrations from '../../components/SpotIllustrations.astro';
+import IdealWeightCalculator from '../../components/IdealWeightCalculator';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`Cek Berat Badan Ideal & Kebutuhan Kalori — ${SITE.brandName}`}
+  description="Kalkulator berat badan ideal, BMI standar WHO Asia-Pasifik, BMR/TDEE, dan kebutuhan makro harian yang akurat dan gratis dari Satoe Hati Community Duri."
+  showBack={true}
+  backHref="/"
+  backLabel="Beranda"
+>
+  <div class="space-y-6">
+    <section class="flex items-start gap-4">
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-leaf-soft">
+        <SpotIllustrations variant="scale" class="h-10 w-10" />
+      </div>
+      <div class="space-y-1">
+        <h1 class="text-[22px] font-bold leading-tight tracking-tight text-ink">
+          Cek Berat Badan Ideal &amp; Kalori
+        </h1>
+        <p class="text-[13.5px] leading-relaxed text-muted">
+          Isi data singkat kamu — hasilnya langsung keluar memakai standar BMI Asia-Pasifik dan
+          rumus kalori Mifflin-St Jeor.
+        </p>
+      </div>
+    </section>
+
+    <IdealWeightCalculator
+      client:load
+      coachName={SITE.coachName}
+      waNumber={SITE.waNumber}
+      clubMapsUrl={SITE.googleMapsUrl}
+      clubHours={SITE.clubHours}
+      biaPhoto={SITE.photos.biaScale}
+    />
+  </div>
+</BaseLayout>

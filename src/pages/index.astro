@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpotIllustrations from '../components/SpotIllustrations.astro';
+import { SITE, defaultConsultationUrl } from '../data/site';
+
+const waUrl = defaultConsultationUrl();
+const allCampaigns = await getCollection('campaigns');
+const activeCampaign = allCampaigns.find((entry) => entry.data.active) ?? null;
+---
+
+<BaseLayout
+  title={`${SITE.brandName} — ${SITE.city}`}
+  description={SITE.tagline}
+>
+  <div class="space-y-6">
+    <!-- Warm Profile Header -->
+    <section class="flex flex-col items-center pt-2 text-center">
+      {SITE.photos.profile ? (
+        <img
+          src={SITE.photos.profile}
+          alt={SITE.brandName}
+          class="h-24 w-24 rounded-full object-cover shadow-[0_2px_10px_rgba(38,35,31,0.08)]"
+        />
+      ) : (
+        <div
+          class="flex h-20 w-20 items-center justify-center rounded-full bg-leaf-soft text-[22px] font-bold tracking-tight text-leaf"
+          aria-hidden="true"
+        >
+          {SITE.initials}
+        </div>
+      )}
+
+      <h1 class="mt-4 text-[24px] font-bold leading-snug tracking-tight text-ink">
+        {SITE.brandName}
+      </h1>
+      <p class="mt-0.5 text-[13.5px] font-medium text-muted">
+        {SITE.locationLabel}
+      </p>
+      <p class="mt-3 max-w-[360px] text-[14.5px] leading-relaxed text-body">
+        {SITE.tagline}
+      </p>
+    </section>
+
+    <!-- Primary CTA -->
+    <section>
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-leaf px-5 text-[15px] font-semibold text-white transition hover:bg-leaf-hover"
+      >
+        <SpotIllustrations variant="chat" class="h-5 w-5 shrink-0" />
+        <span>Ngobrol dulu via WhatsApp</span>
+      </a>
+    </section>
+
+    <!-- Highlighted Mentor Spotlight -->
+    <section>
+      <a
+        href="/tentang"
+        class="group flex items-center gap-4 rounded-3xl border border-[#E7DCC2] bg-[#F6F0E1] p-4 transition hover:brightness-[0.98] sm:p-5"
+      >
+        {SITE.photos.profile ? (
+          <img
+            src={SITE.photos.profile}
+            alt={SITE.mentor.name}
+            class="h-14 w-14 shrink-0 rounded-full object-cover shadow-[0_2px_8px_rgba(38,35,31,0.1)]"
+          />
+        ) : (
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface shadow-[0_1px_3px_rgba(38,35,31,0.06)]">
+            <SpotIllustrations variant="mentor" class="h-9 w-9" />
+          </div>
+        )}
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[12px] font-semibold text-[#8A611C]">
+            Pembimbing kamu
+          </div>
+          <div class="text-[15.5px] font-bold leading-snug text-ink">
+            {SITE.mentor.name}
+          </div>
+          <div class="text-[13px] leading-snug text-body">
+            {SITE.mentor.headline}
+          </div>
+        </div>
+        <span
+          class="pr-1 text-[17px] text-[#8A611C] transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        >
+          →
+        </span>
+      </a>
+    </section>
+
+    <!-- Featured Campaign Card (sourced from src/content/campaigns/*.md) -->
+    {activeCampaign && (
+      <section class="overflow-hidden rounded-3xl bg-leaf-tint">
+        {SITE.photos.club && (
+          <img
+            src={SITE.photos.club}
+            alt={`Suasana ${SITE.brandName} di ${SITE.city}`}
+            class="h-44 w-full object-cover"
+          />
+        )}
+        <div class="space-y-2.5 p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-[12.5px] font-semibold text-leaf">
+            <span class="h-2 w-2 rounded-full bg-leaf" aria-hidden="true" />
+            <span>{activeCampaign.data.badge}</span>
+          </div>
+          <h2 class="text-[19px] font-bold leading-snug tracking-tight text-ink">
+            {activeCampaign.data.title}
+          </h2>
+          <p class="text-[14px] leading-relaxed text-body">
+            {activeCampaign.data.summary}
+          </p>
+          <a
+            href="/cara-ikut"
+            class="inline-flex items-center gap-1.5 pt-1 text-[14px] font-semibold text-leaf transition hover:gap-2.5"
+          >
+            <span>{activeCampaign.data.ctaLabel}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    )}
+
+    <!-- Icon-Anchored Link Cards (Custom Duotone SVGs) -->
+    <section class="space-y-2.5 pt-1">
+      <h2 class="px-1 text-[13px] font-semibold text-muted">
+        Bisa kamu coba sekarang
+      </h2>
+
+      <a
+        href="/tools/cek-bb"
+        class="group flex items-center gap-3.5 rounded-2xl bg-surface p-3.5 shadow-[0_1px_2px_rgba(38,35,31,0.04)] transition hover:bg-leaf-tint/60"
+      >
+        <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-leaf-soft">
+          <SpotIllustrations variant="scale" class="h-9 w-9" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[15px] font-semibold text-ink">
+            Cek Berat Badan Ideal &amp; Kalori
+          </div>
+          <div class="text-[13px] leading-snug text-muted">
+            Gratis · BMI Asia-Pasifik, kebutuhan harian &amp; simpan hasilnya
+          </div>
+        </div>
+        <span
+          class="pr-1 text-[17px] text-leaf transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        >
+          →
+        </span>
+      </a>
+
+      <a
+        href="/cara-ikut"
+        class="group flex items-center gap-3.5 rounded-2xl bg-surface p-3.5 shadow-[0_1px_2px_rgba(38,35,31,0.04)] transition hover:bg-leaf-tint/60"
+      >
+        <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-leaf-soft">
+          <SpotIllustrations variant="guide" class="h-9 w-9" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[15px] font-semibold text-ink">
+            Panduan &amp; Cara Ikut Batch 1
+          </div>
+          <div class="text-[13px] leading-snug text-muted">
+            Alur jujur 4 langkah, jadwal &amp; penilaian adil (%)
+          </div>
+        </div>
+        <span
+          class="pr-1 text-[17px] text-muted transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        >
+          →
+        </span>
+      </a>
+
+      <a
+        href={SITE.googleMapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center gap-3.5 rounded-2xl bg-surface p-3.5 shadow-[0_1px_2px_rgba(38,35,31,0.04)] transition hover:bg-leaf-tint/60"
+      >
+        <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-peach-tint">
+          <SpotIllustrations variant="club" class="h-9 w-9" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[15px] font-semibold text-ink">
+            Mampir ke Club di Duri
+          </div>
+          <div class="text-[13px] leading-snug text-muted">
+            Jadwal buka, alamat &amp; cek timbang BIA langsung
+          </div>
+        </div>
+        <span
+          class="pr-1 text-[16px] text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        >
+          ↗
+        </span>
+      </a>
+
+      <a
+        href={SITE.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center gap-3.5 rounded-2xl bg-surface p-3.5 shadow-[0_1px_2px_rgba(38,35,31,0.04)] transition hover:bg-peach-tint/55"
+      >
+        <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-peach-tint">
+          <SpotIllustrations variant="instagram" class="h-9 w-9" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[15px] font-semibold text-ink">
+            Ikuti di Instagram
+          </div>
+          <div class="text-[13px] leading-snug text-muted">
+            Tips harian &amp; keseruan {SITE.instagramHandle}
+          </div>
+        </div>
+        <span
+          class="pr-1 text-[16px] text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        >
+          ↗
+        </span>
+      </a>
+    </section>
+
+    <!-- FAQ Accordion (Zero JS) -->
+    <section id="faq" class="space-y-2.5 pt-2">
+      <h2 class="px-1 text-[13px] font-semibold text-muted">
+        Pertanyaan yang sering ditanyakan
+      </h2>
+      <div class="divide-y divide-border-soft rounded-3xl bg-surface px-5 shadow-[0_1px_2px_rgba(38,35,31,0.04)]">
+        {SITE.faq.map((item) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-[14.5px] font-semibold leading-snug text-ink">
+              <span>{item.question}</span>
+              <svg
+                class="faq-chevron h-4 w-4 shrink-0 text-muted transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-body">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

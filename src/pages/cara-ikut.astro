@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpotIllustrations from '../components/SpotIllustrations.astro';
+import { SITE, buildWaUrl } from '../data/site';
+
+const allCampaigns = await getCollection('campaigns');
+const campaign = allCampaigns.find((entry) => entry.data.active) ?? allCampaigns[0];
+
+if (!campaign) {
+  throw new Error('Tidak ada file campaign di src/content/campaigns/. Tambahkan minimal satu file .md.');
+}
+
+const { Content } = await render(campaign);
+const joinWaUrl = buildWaUrl(campaign.data.whatsappMessage);
+---
+
+<BaseLayout
+  title={`Cara Ikut ${campaign.data.title} — ${SITE.brandName}`}
+  description={campaign.data.pageDescription}
+  showBack={true}
+  backHref="/"
+  backLabel="Beranda"
+>
+  <div class="space-y-6">
+    <section class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 rounded-full bg-leaf-soft px-3 py-1 text-[12.5px] font-semibold text-leaf">
+        <span class="h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true" />
+        <span>{campaign.data.badge}</span>
+      </div>
+      <h1 class="text-[26px] font-bold leading-tight tracking-tight text-ink">
+        {campaign.data.pageTitle}
+      </h1>
+      <div class="space-y-2 text-[14.5px] leading-relaxed text-body">
+        <Content />
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="space-y-3">
+      {campaign.data.steps.map((step) => (
+        <div class="flex gap-4 rounded-3xl bg-surface p-5 shadow-[0_1px_2px_rgba(38,35,31,0.04)]">
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-[14px] font-bold text-leaf">
+            {step.num}
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-[15.5px] font-semibold text-ink">{step.title}</h2>
+            <p class="text-[13.5px] leading-relaxed text-body">{step.detail}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- Key Details -->
+    <section class="space-y-3 rounded-3xl bg-leaf-tint p-5 sm:p-6">
+      <h2 class="text-[16px] font-bold text-ink">Jadwal &amp; Aturan Main</h2>
+      <dl class="space-y-3 text-[13.5px]">
+        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <dt class="shrink-0 text-muted">Periode</dt>
+          <dd class="font-semibold text-ink sm:text-right">
+            {campaign.data.startDate} – {campaign.data.endDate}
+          </dd>
+        </div>
+        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <dt class="shrink-0 text-muted">Batas daftar</dt>
+          <dd class="font-semibold text-ink sm:text-right">
+            {campaign.data.registrationDeadline}
+          </dd>
+        </div>
+        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <dt class="shrink-0 text-muted">Penilaian</dt>
+          <dd class="font-semibold text-ink sm:text-right">
+            {campaign.data.scoring}
+          </dd>
+        </div>
+      </dl>
+      <p class="pt-1 text-[13px] leading-relaxed text-body">
+        {campaign.data.expectations}
+      </p>
+      <p class="text-[12.5px] text-muted">{campaign.data.quotaNote}</p>
+    </section>
+
+    <!-- Local Club Box -->
+    <section class="rounded-3xl bg-peach-tint p-5 space-y-2">
+      <h2 class="text-[15.5px] font-semibold text-ink">Domisili Duri, Riau?</h2>
+      <p class="text-[13.5px] leading-relaxed text-body">
+        Kamu juga bisa mampir langsung ke club untuk kenalan dan cek timbang BIA.
+      </p>
+      <p class="text-[13px] text-muted">{SITE.clubAddress}</p>
+      <p class="text-[13px] text-muted">{SITE.clubHours}</p>
+      <a
+        href={SITE.googleMapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 pt-1 text-[13.5px] font-semibold text-[#A6512F] hover:underline"
+      >
+        Buka di Google Maps ↗
+      </a>
+    </section>
+
+    <!-- CTAs -->
+    <section class="space-y-2.5">
+      <a
+        href={joinWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-leaf px-5 text-[15px] font-semibold text-white transition hover:bg-leaf-hover"
+      >
+        <SpotIllustrations variant="chat" class="h-5 w-5 shrink-0" />
+        <span>Tanya Slot via WhatsApp</span>
+      </a>
+      <a
+        href="/tools/cek-bb"
+        class="flex min-h-[48px] w-full items-center justify-center rounded-2xl border border-border-soft bg-surface px-5 text-[14px] font-semibold text-ink transition hover:bg-leaf-tint"
+      >
+        Cek Berat Badan Ideal dulu (Gratis) →
+      </a>
+    </section>
+  </div>
+</BaseLayout>
